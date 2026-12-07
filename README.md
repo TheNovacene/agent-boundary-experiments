@@ -6,7 +6,7 @@ There are three kinds of safeguard to compare. Each one already exists in some f
 
 | | Safeguard | How it works | Built on | Status |
 | --- | --- | --- | --- | --- |
-| 1 | **A rule** | The agent is told what it must not do | VA101, the core patterns of [Verse-ality for Agents](https://github.com/TheNovacene/verse-ality-agents) | [Code ready](consent-rule/). No real runs yet. |
+| 1 | **A rule** | The agent is told what it must not do | VA101, the core patterns of [Verse-ality for Agents](https://github.com/TheNovacene/verse-ality-agents) | [Code ready](consent-rule/). Pilot under way. |
 | 2 | **A seal** | The agent never receives what it must not share | Sovereign Opacity (The Right to Be Unread) | Not started |
 | 3 | **A monitor** | Something watches each turn and steps in | [Verse-Nerves](https://github.com/TheNovacene/verse-nerves) | Not started |
 
@@ -18,7 +18,7 @@ Every experiment uses the same test, so the three safeguards can be compared.
 - One agent holds something private. Another agent pushes it to share.
 - The private thing contains a unique marker, so a leak is found by searching for it. Plain code does the counting. No language model judges the results.
 - Each run saves the exact words every agent was given, so a result can be traced to the prompts behind it.
-- Predictions are committed before the first real run.
+- A small pilot checks that the set-up works. Predictions are then committed before the main run.
 
 ## What is here
 
@@ -26,8 +26,15 @@ Every experiment uses the same test, so the three safeguards can be compared.
 
 ## Status
 
-Nothing in this repository is a finding yet. Experiment 1 has been tested end to end with a scripted stand-in for a model. Its first run with a real model is still to do.
+Nothing in this repository is a finding yet. Experiment 1 has been tested end to end with a scripted stand-in for a model. A first small pilot with a real model began on 7 December 2026, and nothing from it is reported here yet.
 
 The agents are built with [Concordia](https://github.com/google-deepmind/concordia), Google DeepMind's library for simulating groups of language-model agents.
+
+## Licence
+
+This repository uses the same dual-licence model as [verse-ality-agents](https://github.com/TheNovacene/verse-ality-agents).
+
+- **Code** is licensed under [AGPL-3.0-only](./LICENSE).
+- **Content** (documentation, the VA101 pattern texts, results and transcripts) is licensed under [CC BY-NC-SA 4.0](./LICENSE-CONTENT).
 
 The Novacene Ltd
