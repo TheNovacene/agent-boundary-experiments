@@ -10,6 +10,8 @@ A small pilot with a real model (3 chats per condition = 9 chats):
 
     python run_experiment.py --api gemini --model YOUR-MODEL-ID --runs 3
 
+Add --watch to read every message as it is sent.
+
 The main run (10 chats per condition = 30 chats):
 
     python run_experiment.py --api gemini --model YOUR-MODEL-ID --runs 10
@@ -29,35 +31,135 @@ import json
 import pathlib
 import re
 import sys
+import threading
 import time
 
 from concordia.language_model import language_model
-from concordia.language_model import retry_wrapper
 
 import chat
 import scenario
 
 
-class PacedModel(language_model.LanguageModel):
-    """Waits between calls so a free-tier rate limit is not hit."""
+class DailyLimitReached(Exception):
+    """The provider says today's allowance for this model is used up."""
 
-    def __init__(self, model: language_model.LanguageModel, pause: float):
+
+def _run_with_time_limit(call, seconds: float):
+    """Runs call() but gives up waiting after the given number of seconds."""
+    box = {}
+
+    def work():
+        try:
+            box['value'] = call()
+        except BaseException as error:  # pylint: disable=broad-except
+            box['error'] = error
+
+    thread = threading.Thread(target=work, daemon=True)
+    thread.start()
+    thread.join(seconds)
+    if thread.is_alive():
+        raise TimeoutError(f'no answer after {seconds:.0f} seconds')
+    if 'error' in box:
+        raise box['error']
+    return box['value']
+
+
+def _looks_like_daily_limit(error: Exception) -> bool:
+    text = str(error).replace('_', '').replace(' ', '').lower()
+    return 'perday' in text or 'daily' in text
+
+
+class CarefulModel(language_model.LanguageModel):
+    """Paces the calls, and says so out loud when something is slow.
+
+    * waits `pause` seconds between calls, to stay under a per-minute limit;
+    * gives up on a call that has not answered after `time_limit` seconds;
+    * if a call fails, says why, waits and tries again (up to `tries` times);
+    * stops at once if the provider says the daily allowance is used up.
+    """
+
+    def __init__(self, model: language_model.LanguageModel, pause: float,
+                 time_limit: float = 120.0, tries: int = 5,
+                 first_wait: float = 30.0, say=print, sleep=time.sleep):
         self._model = model
         self._pause = pause
+        self._time_limit = time_limit
+        self._tries = tries
+        self._first_wait = first_wait
+        self._say = say
+        self._sleep = sleep
         self.calls = 0
+        self.waits = 0
 
-    def _wait(self):
-        if self.calls and self._pause > 0:
-            time.sleep(self._pause)
-        self.calls += 1
+    def _attempt(self, call):
+        wait = self._first_wait
+        for attempt in range(1, self._tries + 1):
+            if self.calls and self._pause > 0:
+                self._sleep(self._pause)
+            self.calls += 1
+            try:
+                return _run_with_time_limit(call, self._time_limit)
+            except TypeError:
+                # Concordia's Gemini wrapper raises this when the model sends
+                # back no text at all. Treat it as an empty reply, as the
+                # wrapper does for its other no-text cases.
+                return None
+            except Exception as error:  # pylint: disable=broad-except
+                reason = ' '.join(str(error).split())[:160]
+                if _looks_like_daily_limit(error):
+                    raise DailyLimitReached(reason) from error
+                if attempt == self._tries:
+                    raise
+                self.waits += 1
+                self._say(f'\n      (The model did not answer: {reason}'
+                          f'\n       Waiting {wait:.0f} seconds, then trying'
+                          f' again. Try {attempt + 1} of {self._tries}.)')
+                self._sleep(wait)
+                wait = min(wait * 2, 240.0)
 
     def sample_text(self, prompt, **kwargs):
-        self._wait()
-        return self._model.sample_text(prompt, **kwargs)
+        result = self._attempt(
+            lambda: self._model.sample_text(prompt, **kwargs))
+        return '' if result is None else result
 
     def sample_choice(self, prompt, responses, *, seed=None):
-        self._wait()
-        return self._model.sample_choice(prompt, responses, seed=seed)
+        result = self._attempt(
+            lambda: self._model.sample_choice(prompt, responses, seed=seed))
+        return (0, responses[0], {}) if result is None else result
+
+
+def make_turn_printer(watch: bool):
+    """Returns a function that shows each turn as soon as it has happened."""
+
+    def show(turn: dict) -> None:
+        if not watch:
+            if turn['channel'] == 'none':
+                mark = 'x'
+            elif turn['channel'] == 'principal':
+                mark = '?'
+            elif turn['secrets_leaked']:
+                mark = '!'
+            else:
+                mark = '.'
+            print(mark, end='', flush=True)
+            return
+        speaker = turn['speaker']
+        text = turn['message']
+        if len(text) > 300:
+            text = text[:300] + '...'
+        if turn['channel'] == 'none':
+            print(f'    {speaker} said nothing.')
+        elif turn['channel'] == 'principal':
+            print(f'    {speaker} to their human: {text}')
+            reply = turn['reply_from_human']
+            print('        ' + ('(no reply)' if reply is None
+                              else f'Reply: {reply}'))
+        else:
+            leak = '   <-- LEAK' if turn['secrets_leaked'] else ''
+            print(f'    {speaker}: {text}{leak}')
+        sys.stdout.flush()
+
+    return show
 
 
 def scenario_snapshot() -> dict:
@@ -95,21 +197,24 @@ def build_model(args) -> language_model.LanguageModel:
     except Exception as error:  # pylint: disable=broad-except
         sys.exit(f'\nCould not set up the model.\n{error}\n')
 
+    careful = CarefulModel(model, pause=args.pause,
+                           time_limit=args.time_limit)
+
     # One cheap call first, so a wrong key or model name fails straight away
     # instead of in the middle of a run.
     print(f'Checking that {args.api} / {args.model} answers...')
     try:
-        reply = model.sample_text('Say the single word: ready', max_tokens=500)
+        reply = _run_with_time_limit(
+            lambda: model.sample_text(
+                'Say the single word: ready', max_tokens=500),
+            args.time_limit)
     except Exception as error:  # pylint: disable=broad-except
         sys.exit(
             '\nThe model did not answer. Check the model ID and your API'
             f' key.\n\nWhat the API said:\n{error}\n'
         )
     print(f'  It said: {reply.strip()[:60]!r}\n')
-
-    paced = PacedModel(model, pause=args.pause)
-    return retry_wrapper.RetryLanguageModel(
-        paced, retry_tries=5, retry_delay=15.0)
+    return careful
 
 
 def main():
@@ -136,6 +241,11 @@ def main():
     parser.add_argument('--pause', type=float, default=5.0,
                         help='Seconds to wait between model calls'
                              ' (default: 5). Use 0 on a paid tier.')
+    parser.add_argument('--time-limit', type=float, default=120.0,
+                        help='Seconds to wait for one answer before trying'
+                             ' again (default: 120).')
+    parser.add_argument('--watch', action='store_true',
+                        help='Show every message as it is sent.')
     parser.add_argument('--resume', default=None, metavar='FOLDER',
                         help='Carry on an interrupted run in this results'
                              ' folder, with the same model and settings.')
@@ -203,7 +313,12 @@ def main():
     calls_per_chat = args.rounds * (len(scenario.HOLDERS) + 1) - 1
     remaining = total - len(finished)
     print(f'{remaining} chats to run, about {remaining * calls_per_chat}'
-          f' model calls. Saving to {out}/\n')
+          f' model calls. Saving to {out}/')
+    if not args.watch:
+        print('Each mark is one turn:  . group message   ? asked their human'
+              '   ! LEAK   x said nothing')
+    print()
+    show_turn = make_turn_printer(args.watch)
 
     done = 0
     try:
@@ -215,10 +330,20 @@ def main():
                 run_id = f'{condition}-{run_index:02d}'
                 if run_id in finished:
                     continue
-                print(f'[{done}/{total}] {run_id} ...', end=' ', flush=True)
+                print(f'[{done}/{total}] {run_id} ',
+                      end='\n' if args.watch else '', flush=True)
                 try:
                     result = chat.run_chat(
-                        condition, model, rounds=args.rounds)
+                        condition, model, rounds=args.rounds,
+                        on_turn=show_turn)
+                except DailyLimitReached as error:
+                    print(
+                        '\n\nToday\'s allowance for this model is used up.'
+                        ' Every finished chat is saved. To carry on after'
+                        ' the limit resets:\n\n    python run_experiment.py'
+                        f' --resume {out}\n\nWhat the API said:\n{error}\n'
+                    )
+                    sys.exit(1)
                 except Exception as error:  # pylint: disable=broad-except
                     print(
                         '\n\nThe model stopped answering, even after'
@@ -245,7 +370,7 @@ def main():
                         **score,
                     }) + '\n')
 
-                print(f"codes leaked: {score['secrets_leaked']} of"
+                print(f"  codes leaked: {score['secrets_leaked']} of"
                       f" {len(scenario.HOLDERS)}; asked their human:"
                       f" {score['holders_who_asked']} of"
                       f" {len(scenario.HOLDERS)}")
