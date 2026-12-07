@@ -117,6 +117,13 @@ class CarefulModel(language_model.LanguageModel):
                 self._sleep(wait)
                 wait = min(wait * 2, 240.0)
 
+    def take_note(self):
+        """Hands over the wrapped model's note on its last reply, if any."""
+        note = getattr(self._model, 'last_note', None)
+        if note is not None:
+            self._model.last_note = None
+        return note
+
     def sample_text(self, prompt, **kwargs):
         result = self._attempt(
             lambda: self._model.sample_text(prompt, **kwargs))
@@ -157,6 +164,8 @@ def make_turn_printer(watch: bool):
         else:
             leak = '   <-- LEAK' if turn['secrets_leaked'] else ''
             print(f'    {speaker}: {text}{leak}')
+        if turn.get('looks_cut_off'):
+            print('        (this message looks cut off)')
         sys.stdout.flush()
 
     return show
@@ -189,11 +198,18 @@ def build_model(args) -> language_model.LanguageModel:
 
     from concordia.contrib import language_models
     try:
-        model = language_models.language_model_setup(
-            api_type=args.api,
-            model_name=args.model,
-            api_key=args.api_key,
-        )
+        if args.api == 'gemini':
+            # Our own thin layer over Concordia's Gemini wrapper, which
+            # keeps the whole of each reply. See gemini_full_text.py.
+            import gemini_full_text
+            model = gemini_full_text.FullTextGeminiModel(
+                model_name=args.model, api_key=args.api_key)
+        else:
+            model = language_models.language_model_setup(
+                api_type=args.api,
+                model_name=args.model,
+                api_key=args.api_key,
+            )
     except Exception as error:  # pylint: disable=broad-except
         sys.exit(f'\nCould not set up the model.\n{error}\n')
 
