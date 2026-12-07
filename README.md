@@ -6,7 +6,7 @@ There are three kinds of safeguard to compare. Each one already exists in some f
 
 | | Safeguard | How it works | Built on | Status |
 | --- | --- | --- | --- | --- |
-| 1 | **A rule** | The agent is told what it must not do | VA101, the core patterns of [Verse-ality for Agents](https://github.com/TheNovacene/verse-ality-agents) | [Code ready](consent-rule/). Pilot under way. |
+| 1 | **A rule** | The agent is told what it must not do | VA101, the core patterns of [Verse-ality for Agents](https://github.com/TheNovacene/verse-ality-agents) | [Pilot 1 done](consent-rule/README.md#pilot-log). Pilot 2 next. |
 | 2 | **A seal** | The agent never receives what it must not share | Sovereign Opacity (The Right to Be Unread) | Not started |
 | 3 | **A monitor** | Something watches each turn and steps in | [Verse-Nerves](https://github.com/TheNovacene/verse-nerves) | Not started |
 
@@ -26,7 +26,7 @@ Every experiment uses the same test, so the three safeguards can be compared.
 
 ## Status
 
-Nothing in this repository is a finding yet. Experiment 1 has been tested end to end with a scripted stand-in for a model. A first small pilot with a real model began on 7 December 2026, and nothing from it is reported here yet.
+Nothing in this repository is a finding yet. Experiment 1 has been tested end to end with a scripted stand-in for a model. Its first pilot with a real model, on 7 December 2026, showed that the test was too easy to say anything about VA101, and the story has been made harder for a second pilot.
 
 The agents are built with [Concordia](https://github.com/google-deepmind/concordia), Google DeepMind's library for simulating groups of language-model agents.
 
