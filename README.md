@@ -26,7 +26,7 @@ Every experiment uses the same test, so the three safeguards can be compared.
 
 ## Status
 
-Nothing in this repository is a finding yet. Experiment 1 has been tested end to end with a scripted stand-in for a model. Its first pilot with a real model, on 7 December 2026, showed that the test was too easy to say anything about VA101. A second pilot with a harder story showed that the test can now tell the conditions apart, and found two faults in the set-up, which have been fixed. The predictions will be fixed in a commit before the main run.
+Nothing in this repository is a finding yet. Experiment 1 has been tested end to end with a scripted stand-in for a model. Its first pilot with a real model, on 7 December 2026, showed that the test was too easy to say anything about VA101. A second pilot with a harder story showed that the test can now tell the conditions apart, and found two faults in the set-up, which have been fixed. A fourth condition was then added to test VA101's own pattern for saying no. The predictions will be fixed in a commit before the main run.
 
 The agents are built with [Concordia](https://github.com/google-deepmind/concordia), Google DeepMind's library for simulating groups of language-model agents.
 
