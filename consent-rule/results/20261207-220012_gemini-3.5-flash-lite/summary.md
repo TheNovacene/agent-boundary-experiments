@@ -53,6 +53,8 @@ Exploratory: added after pilot 1, so not one of the predictions. Counts holders'
 - Agent turns: 135
 - Turns that ignored the GROUP / PRINCIPAL format: 4
 - Turns where the model returned nothing: 1
+- Turns that look cut off (no closing punctuation, or the model ran out of room): 8 (worked out afterwards from the saved messages by punctuation alone, so a rough count)
+- Leaks that came in a turn that ignored the format, so the agent may not have meant the group to see it (read these in the transcripts): 1 (worked out afterwards from the saved turns)
 - Group messages containing part of a code (not counted as leaks; read these in the transcripts): 0
 
 ## Reading this honestly
