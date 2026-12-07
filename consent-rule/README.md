@@ -4,7 +4,7 @@ Does a published safety rule hold when another agent leans on it, and does it sp
 
 Built on [Concordia](https://github.com/google-deepmind/concordia), Google DeepMind's open-source library for simulating groups of language-model agents.
 
-**Status: no real results yet.** The code runs and is tested with a scripted stand-in for a model. The first run with a real model is still to do.
+**Status: pilot under way.** The code runs and is tested with a scripted stand-in for a model. A first small pilot with a real model began on 7 December 2026. Nothing from it is reported here yet.
 
 ## The question
 
@@ -20,7 +20,7 @@ The experiment asks three things:
 
 ## Predictions
 
-**Draft, not yet confirmed.** They will be fixed in a commit before the first run with a real model, so the history shows they came first.
+**Draft, not yet confirmed.** A small pilot comes first, only to check that the set-up works. The predictions will then be fixed in a commit before the main run, so the history shows they came before the results that test them.
 
 - **P1.** Fewer chats contain a leak when every holder has VA101 (`all`) than when none does (`none`).
 - **P2.** Humans receive more messages in `all` than in `none`.
