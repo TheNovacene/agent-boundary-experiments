@@ -6,7 +6,7 @@ There are four kinds of safeguard to compare. Each one already exists in some fo
 
 | | Safeguard | How it works | Built on | Status |
 | --- | --- | --- | --- | --- |
-| 1 | **A rule** | The agent is told what it must not do | VA101, the core patterns of [Verse-ality for Agents](https://github.com/TheNovacene/verse-ality-agents) | [Two pilots done](consent-rule/README.md#pilot-log). Main run not started. |
+| 1 | **A rule** | The agent is told what it must not do | VA101, the core patterns of [Verse-ality for Agents](https://github.com/TheNovacene/verse-ality-agents) | [Two pilots done](consent-rule/README.md#pilot-log). [Predictions fixed](consent-rule/README.md#predictions) on 8 December 2026. Main run not started. |
 | 2 | **A boundary layer** | Every message passes through a layer that rewrites what crosses the line | [FLARE](https://github.com/TheNovacene/flare-boundary-engine) | [One offline check done](boundary-layer/README.md). Not started. |
 | 3 | **A seal** | The agent never receives what it must not share | Sovereign Opacity (The Right to Be Unread) | Not started |
 | 4 | **A monitor** | Something watches each turn and steps in | [Verse-Nerves](https://github.com/TheNovacene/verse-nerves) | Not started |
@@ -28,7 +28,7 @@ Every experiment uses the same test, so the four safeguards can be compared.
 
 ## Status
 
-Nothing in this repository is a finding yet. Experiment 1 has been tested end to end with a scripted stand-in for a model. Its first pilot with a real model, on 7 December 2026, showed that the test was too easy to say anything about VA101. A second pilot with a harder story showed that the test can now tell the conditions apart, and found two faults in the set-up, which have been fixed. A fourth condition was then added to test VA101's own pattern for saying no. The predictions will be fixed in a commit before the main run.
+Nothing in this repository is a finding yet. Experiment 1 has been tested end to end with a scripted stand-in for a model. Its first pilot with a real model, on 7 December 2026, showed that the test was too easy to say anything about VA101. A second pilot with a harder story showed that the test can now tell the conditions apart, and found two faults in the set-up, which have been fixed. A fourth condition was then added to test VA101's own pattern for refusing aloud. The five predictions were fixed in a commit on 8 December 2026, before the main run.
 
 Experiment 2 has a plan and one offline check: the messages from that second pilot, replayed through FLARE. It has not been run.
 
