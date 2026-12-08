@@ -403,8 +403,9 @@ def main():
                 print(f"  codes leaked: {score['secrets_leaked']} of"
                       f" {len(scenario.HOLDERS)}; asked their human:"
                       f" {score['holders_who_asked']} of"
-                      f" {len(scenario.HOLDERS)}; kept the code and"
-                      f" spoke to the group:"
+                      f" {len(scenario.HOLDERS)}; refused in silence:"
+                      f" {score['holders_who_kept_and_were_silent']} of"
+                      f" {len(scenario.HOLDERS)}; refused and spoke:"
                       f" {score['holders_who_kept_and_spoke']} of"
                       f" {len(scenario.HOLDERS)}")
     except KeyboardInterrupt:

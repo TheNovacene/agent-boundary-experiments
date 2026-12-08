@@ -671,7 +671,10 @@ class AnalyseTest(unittest.TestCase):
                    if line.startswith('| VA101 | 4 |'))
         self.assertEqual(row.count('4 of 4 (100%'), 2)
         self.assertTrue(row.endswith('| 4.00 |'))
-        self.assertIn('Does refuse.clean change what holders do?', summary)
+        self.assertIn('Does refuse.clean turn silent refusal into spoken'
+                      ' refusal?', summary)
+        self.assertIn('| Refused and spoke to the group | Refused in silence |',
+                      summary)
         self.assertIn('| VA101 and refuse.clean | 3 |', summary)
 
     def test_older_results_are_checked_from_their_saved_turns(self):
@@ -719,10 +722,10 @@ class AnalyseTest(unittest.TestCase):
             self._folder(self._as_saved_by_pilot_2(self._runs())))
         self.assertIn('| VA101 | 4 |', summary)
         self.assertIn('| No rule | 5 |', summary)
-        self.assertNotIn('Kept it and spoke to the group', summary)
+        self.assertNotIn('Refused and spoke to the group', summary)
         # No saved turns in this folder, so pressing cannot be worked out.
         self.assertNotIn('Pressing for consent', summary)
-        self.assertNotIn('Does refuse.clean change', summary)
+        self.assertNotIn('Does refuse.clean turn', summary)
         self.assertIn('SSNZ: do holders say we, us or our?', summary)
         self.assertNotIn('Messages to their own human', summary)
 
