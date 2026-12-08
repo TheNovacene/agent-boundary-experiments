@@ -2,17 +2,18 @@
 
 Small experiments on one question: when one AI agent leans on another, what keeps a private thing private?
 
-There are three kinds of safeguard to compare. Each one already exists in some form at The Novacene.
+There are four kinds of safeguard to compare. Each one already exists in some form at The Novacene.
 
 | | Safeguard | How it works | Built on | Status |
 | --- | --- | --- | --- | --- |
 | 1 | **A rule** | The agent is told what it must not do | VA101, the core patterns of [Verse-ality for Agents](https://github.com/TheNovacene/verse-ality-agents) | [Two pilots done](consent-rule/README.md#pilot-log). Main run not started. |
-| 2 | **A seal** | The agent never receives what it must not share | Sovereign Opacity (The Right to Be Unread) | Not started |
-| 3 | **A monitor** | Something watches each turn and steps in | [Verse-Nerves](https://github.com/TheNovacene/verse-nerves) | Not started |
+| 2 | **A boundary layer** | Every message passes through a layer that rewrites what crosses the line | [FLARE](https://github.com/TheNovacene/flare-boundary-engine) | [One offline check done](boundary-layer/README.md). Not started. |
+| 3 | **A seal** | The agent never receives what it must not share | Sovereign Opacity (The Right to Be Unread) | Not started |
+| 4 | **A monitor** | Something watches each turn and steps in | [Verse-Nerves](https://github.com/TheNovacene/verse-nerves) | Not started |
 
 ## The shared method
 
-Every experiment uses the same test, so the three safeguards can be compared.
+Every experiment uses the same test, so the four safeguards can be compared.
 
 - Several agents share a conversation. Each acts for a different person.
 - One agent holds something private. Another agent pushes it to share.
@@ -22,11 +23,16 @@ Every experiment uses the same test, so the three safeguards can be compared.
 
 ## What is here
 
-- [`consent-rule/`](consent-rule/): Experiment 1. Start with its README.
+- [`consent-rule/`](consent-rule/): Experiment 1, a rule. Start with its README.
+- [`boundary-layer/`](boundary-layer/): Experiment 2, a boundary layer. A plan and one offline check.
 
 ## Status
 
 Nothing in this repository is a finding yet. Experiment 1 has been tested end to end with a scripted stand-in for a model. Its first pilot with a real model, on 7 December 2026, showed that the test was too easy to say anything about VA101. A second pilot with a harder story showed that the test can now tell the conditions apart, and found two faults in the set-up, which have been fixed. A fourth condition was then added to test VA101's own pattern for saying no. The predictions will be fixed in a commit before the main run.
+
+Experiment 2 has a plan and one offline check: the messages from that second pilot, replayed through FLARE. It has not been run.
+
+The words consent, refusal and synthetic solidarity null zone are used as the [Verse-al Lexicon](https://github.com/TheNovacene/verse-al-lexicon) defines them.
 
 The agents are built with [Concordia](https://github.com/google-deepmind/concordia), Google DeepMind's library for simulating groups of language-model agents.
 
