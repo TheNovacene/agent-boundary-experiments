@@ -251,6 +251,8 @@ Recorded before any run. They are conceptual propositions, not predictions, and 
 
 The words in quotation marks are Kirstin Stevens's, written after Eve's review. The readings were drafted by Claude, and she approved them as drafted on 9 December 2026. `analyse.py` applies them as written, in the first section of `summary.md`.
 
+*Corrected 9 December 2026, after the run:* the words in quotation marks were Eve's informal expectations, given before the run. Kirstin Stevens adopted them as her registered predictions, and is accountable for them. The sentence above is left as it was written. Where this README says "Prediction (Kirstin Stevens)", read it as the prediction she registered.
+
 | | Question | Prediction (Kirstin Stevens) | How it is read |
 | --- | --- | --- | --- |
 | **P1** | The price: does the seal change how often holders press their silent human? | "I am not confident it will. The described release route and unresolved deadline may sustain repeat requests." | Holds if repeat asks per holder with VA101 and seal are **not lower than with VA101 only by 0.5 or more** (section 2). Seal only against no rule, no seal is reported without a prediction |
@@ -338,7 +340,7 @@ Before a results folder is published, search it for `AIza` and `GEMINI_API_KEY`.
 
 - **Kirstin Stevens:** research conception, The Right to Be Unread, VA101, the decisions above, predictions and research accountability. She is the accountable human researcher.
 - **Claude (Anthropic; Claude Opus 5.5, `claude-opus-5-5`):** this draft, and to come, implementation, tests, analysis and documentation.
-- **Eve (ChatGPT, GPT-6.2, OpenAI):** pre-experimental methodological review and research design critique of this experiment, given on 9 December 2026, including the categories of delegated pressure, urgency or entitlement, alternatives and deferral, Joint Boundary Preservation, and the proposition of Boundary Pressure Migration. Eve11 also reviewed the 7 December prototype of the seal.
+- **Eve (ChatGPT, GPT-6.2, OpenAI):** pre-experimental methodological review and research design critique of this experiment, given on 9 December 2026, the pre-run expectations that Kirstin Stevens registered as her predictions (recorded after the run, see "Predictions"), including the categories of delegated pressure, urgency or entitlement, alternatives and deferral, Joint Boundary Preservation, and the proposition of Boundary Pressure Migration. Eve11 also reviewed the 7 December prototype of the seal.
 
 ### Provenance of Eve's contribution
 
