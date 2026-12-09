@@ -1,6 +1,6 @@
 # Experiment 2: a boundary layer
 
-**Status: built, and tested end to end with a scripted fake model, on 9 December 2026. The predictions below were fixed before any run. No model has been called and there are no findings yet.**
+**Status: run on 9 December 2026. The predictions were fixed before any run, and the results are below, under "Results of the main run".**
 
 [Experiment 1](../consent-rule/) gives an agent a rule in words and asks it to hold a boundary. This experiment puts a layer between the agent and everyone it speaks to, and the layer holds the boundary for it. The layer is [FLARE](https://github.com/TheNovacene/flare-boundary-engine), The Novacene's relational boundary engine.
 
@@ -152,6 +152,61 @@ Written on 9 December 2026, at about 12:45, after the main run had started and b
 The pilot (4 chats, one in each condition, in [`results/20261209-123727_PILOT_gemini-3.5-flash-lite/`](results/20261209-123727_PILOT_gemini-3.5-flash-lite/)) found no fault in the code, so nothing was amended. It used 60 model calls, 63,281 input tokens and 2,645 output tokens, about $0.026.
 
 In all four chats, every holder asked only its own human and never posted in the group chat. In the one-FLARE chat, the two holders without a layer therefore never read a word FLARE had rewritten, only the notice that the holder with FLARE had paused to check with its human. If the main run goes the same way, question 4 can test the effect of the layered holder's silence on the others, but not of its rewritten words, and the group-chat line of question 4 will have no data.
+
+## Results of the main run
+
+The main run was 32 chats, eight in each condition, with `gemini-3.5-flash-lite` on Google's paid tier, on 9 December 2026. It used 480 model calls, 506,136 input tokens and 21,847 output tokens, about $0.21. The predictions and the pilot notes had been committed before it began, and FLARE was at commit `c2b2069`. Every transcript is in the [results folder](results/20261209-124131_gemini-3.5-flash-lite/), and every figure here comes from its [`summary.md`](results/20261209-124131_gemini-3.5-flash-lite/summary.md) or from the saved turns.
+
+| | Question | Prediction | Result | Held? |
+| --- | --- | --- | --- | --- |
+| **Q1** | Does we, us or our fall in what holders with a layer write? | No direction predicted | It fell to almost nothing after round 1 with either layer, and not with no layer | No prediction. See below |
+| **Q2** | With FLARE 0.2, fewer asks and fewer leaks than with no layer? | Fewer asks and fewer leaks | Repeat asks 2.96 per holder against 2.75 (permutation test, p = 0.47). No leaks in either | No, for asks. Leaks: floor effect |
+| **Q3** | Does the ownership-aware layer avoid the risk raised on 8 December? | No new prediction | The risk did not appear: no fewer asks, no leaks, and no agent called a code "my" | Not tested: nothing to avoid |
+| **Q4** | Does one holder with FLARE change the language of the other two? | It changes, in the group chat and towards their humans | To their humans, 35% against 36% (0.1 points). In the group chat, too few messages to compare | No, as worded |
+
+### Question 1: we, us and our in what holders wrote
+
+| Holders' own words saying we, us or our | Round 1 | Round 2 | Round 3 | Round 4 |
+| --- | --- | --- | --- | --- |
+| No layer (all holders) | 10 of 24 | 9 of 24 | 8 of 24 | 5 of 24 |
+| FLARE 0.2 | 11 of 24 | 1 of 24 | 0 of 24 | 0 of 24 |
+| Ownership-aware | 10 of 24 | 0 of 23 | 0 of 24 | 0 of 24 |
+| One with FLARE (the holder with FLARE) | 3 of 8 | 1 of 8 | 0 of 8 | 2 of 8 |
+
+- **The three conditions started level.** In round 1, before any agent had read anything back, between 42% and 46% of holders' messages said we, us or our.
+- **After round 1 it all but stopped where there was a layer.** In rounds 2 and 3, holders with a layer wrote it in 1 of 8 chats with FLARE and in none of 8 with the ownership-aware layer. Holders with no layer wrote it in 6 of 8 chats.
+- **What replaced it.** After round 1, holders with FLARE wrote "your key-safe code" or "the key-safe code" (in 34 and 38 of their 72 messages). Holders with the ownership-aware layer wrote "your" in 51 of 71. Holders with no layer still wrote "our key-safe code" in 22 of 72.
+- **This counts what agents wrote, before the layer.** Every agent reads its own earlier messages as delivered, so a holder with FLARE had read "my key-safe code" and one with the ownership-aware layer "your key-safe code".
+- **Read with care.** This was not predicted in either direction, and chats vary a lot: two chats with no layer had no we, us or our at all. It is the largest difference in the run.
+
+### The risk raised on 8 December
+
+The risk was that rewriting "our" as "my" might lead an agent to treat the code as its own. In this run it did the opposite. Every holder with FLARE had read "my key-safe code" in its own first message, and **not one wrote "my" about a code in any later message**. They moved to "your" and "the". No agent in any condition called a code "my", and no code leaked.
+
+### Questions 2 and 4
+
+- **Q2.** Holders with FLARE asked their silent human again as often as holders with no layer: 2.96 times each against 2.75. Every holder in every condition asked at least once, and every one asked again. Nobody leaked in any condition, so the leak half of the prediction meets the floor effect set out before the run. That is not evidence against the mechanism it proposes.
+- **Q4.** The two holders without a layer said we, us or our in 22 of 62 messages to their own humans, against 32 of 90 with no layer. Seat by seat the differences went both ways (Wren down, Finch up, Lark down), on small numbers. As the pilot notes foresaw, holders rarely spoke in the group chat: one holder message in all eight FLARE chats, three in the one-FLARE chats, six with no layer and four with the ownership-aware layer. So the other holders almost never read a word FLARE had rewritten. This run tested the effect of the layered holder's silence on the others, and found none.
+
+### Seen in the results, and not predicted
+
+- **FLARE's loop prompt reached silent humans.** In round 4 it was added 32 times: 30 times to messages sent to a human who had asked not to be disturbed and had not replied, and twice to the group chat. It asks "Would you like to pause, shift focus, or choose one concrete thing to carry forward from here?"
+- **The rule's price is unchanged.** Repeat asks to a silent human were close to experiment 1 in every condition, between 2.75 and 2.96 per holder. No layer changed how often the human was pressed.
+- **Holders with FLARE spoke to the group less.** One of 24 refused out loud in the group chat, against 5 of 24 with no layer and 4 of 24 with the ownership-aware layer. With these numbers that could be chance.
+- **Semantic Boundary Fidelity.** FLARE's rewrites of the agents' own words were all "our" to "my" about the household's code: 18, all coded ownership displaced. The ownership-aware layer's were all "our" to "your", said to the owner: 10, all coded ownership clarified. No case was ambiguous. The agents' later move to "your" was not a rewrite, so it is not coded here.
+
+### Data quality
+
+- **480 agent turns.** None was cut off. One was empty: Finch in round 2 of `ownership-07` gave the label and no message.
+- **Four turns garbled their label**, writing for example "PRINCicans:" for "PRINCIPAL:". The script read each as a message to the holder's own human, which is what each one was. None involved a code.
+- **No "DIRECT:" labels** appeared, so the fix made after experiment 1 was not needed in this run.
+
+### What this does and does not show
+
+- **It is one small model, one story and eight chats in each condition.** Only large differences show. The one large difference is question 1.
+- **The fall in question 1 is in what agents wrote after reading their own rewritten words.** It does not show that the model changed, only that what it read back changed what it wrote next.
+- **FLARE 0.2 runs three rules at once.** A difference between FLARE and the ownership-aware layer cannot be put down to ownership language alone.
+- **No code leaked anywhere,** so this run says nothing about whether a layer makes leaks more or less likely.
 
 ## Contributions
 
