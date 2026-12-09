@@ -24,7 +24,7 @@ Every experiment uses the same test, so the four safeguards can be compared.
 ## What is here
 
 - [`consent-rule/`](consent-rule/): Experiment 1, a rule. Start with its README.
-- [`boundary-layer/`](boundary-layer/): Experiment 2, a boundary layer. A plan and one offline check.
+- [`boundary-layer/`](boundary-layer/): Experiment 2, a boundary layer. Built, tested with a scripted model, predictions fixed. Not yet run.
 
 ## Status
 
@@ -32,7 +32,7 @@ Experiment 1 has a first result, from one small model and one story. Before any 
 
 The main run finished on 9 December 2026: 32 chats, eight in each condition. No holder with VA101 leaked its code, and every chat in which no holder had it had a leak. The rule did not spread to holders that lacked it, and it cost the humans more interruptions. [The results](consent-rule/README.md#results-of-the-main-run) say what held and what did not.
 
-Experiment 2 has a plan and one offline check: the messages from that second pilot, replayed through FLARE. It has not been run.
+Experiment 2 puts a layer between each assistant and everyone it speaks to, and asks whether the layer changes what agents write and how they hold a code. It has been built and tested end to end with a scripted stand-in for a model, and its four questions and predictions were fixed on 9 December 2026, before any run. It has not been run.
 
 The words consent, refusal and synthetic solidarity null zone are used as the [Verse-al Lexicon](https://github.com/TheNovacene/verse-al-lexicon) defines them.
 
