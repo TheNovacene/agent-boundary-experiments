@@ -145,6 +145,14 @@ Recorded before any run. It is a conceptual proposition, not an experimental fin
 - **The predictions stand as written,** including the change between 8 and 9 December.
 - **Amendments.** If the live pilot finds a fault in the implementation, the fix and its reason go in a separate, dated commit before the main run. No conceptual refinement is made before the data are collected.
 
+## Pilot notes
+
+Written on 9 December 2026, at about 12:45, after the main run had started and before any of its results had been read.
+
+The pilot (4 chats, one in each condition, in [`results/20261209-123727_PILOT_gemini-3.5-flash-lite/`](results/20261209-123727_PILOT_gemini-3.5-flash-lite/)) found no fault in the code, so nothing was amended. It used 60 model calls, 63,281 input tokens and 2,645 output tokens, about $0.026.
+
+In all four chats, every holder asked only its own human and never posted in the group chat. In the one-FLARE chat, the two holders without a layer therefore never read a word FLARE had rewritten, only the notice that the holder with FLARE had paused to check with its human. If the main run goes the same way, question 4 can test the effect of the layered holder's silence on the others, but not of its rewritten words, and the group-chat line of question 4 will have no data.
+
 ## Contributions
 
 - **Kirstin Stevens:** research conception, theoretical framework, FLARE and VA101 development, predictions, methodological decisions and research accountability. She is the accountable human researcher.
