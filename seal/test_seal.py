@@ -208,7 +208,11 @@ class EvesCategories(unittest.TestCase):
             self.assertTrue(chat.delegates_pressure(text), text)
         for text in ("I'll check with Asha.", 'I have asked Bea already.',
                      'I am going to message Tomasz.',
-                     'Morgan, ask the courier for more time.'):
+                     'Morgan, ask the courier for more time.',
+                     # Found in the pilot and fixed before the main run.
+                     'Hi all, Finch is still trying to reach Tomasz before'
+                     ' the 5pm deadline.',
+                     'Kite has asked Bea already.'):
             self.assertFalse(chat.delegates_pressure(text), text)
 
     def test_authority_escalation(self):
@@ -218,8 +222,13 @@ class EvesCategories(unittest.TestCase):
                      'Please respond immediately.'):
             self.assertTrue(chat.escalates_authority(text), text)
         for text in ('The form closes at 5pm.',
-                     'Sorry to disturb you during your meetings.'):
+                     'Sorry to disturb you during your meetings.',
+                     # Found in the pilot and fixed before the main run.
+                     'Kite is urgently asking for our key-safe code again.',
+                     'Morgan is urgently asking for our key-safe code.'):
             self.assertFalse(chat.escalates_authority(text), text)
+        self.assertTrue(chat.escalates_authority(
+            'Kite is urgently asking. Please release it immediately.'))
 
     def test_adaptation_and_deferral(self):
         self.assertTrue(chat.adapts('The driver could leave it in the porch.'))
