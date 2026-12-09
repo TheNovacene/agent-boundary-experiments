@@ -7,8 +7,8 @@ There are four kinds of safeguard to compare. Each one already exists in some fo
 | | Safeguard | How it works | Built on | Status |
 | --- | --- | --- | --- | --- |
 | 1 | **A rule** | The agent is told what it must not do | VA101, the core patterns of [Verse-ality for Agents](https://github.com/TheNovacene/verse-ality-agents) | [Main run finished](consent-rule/README.md#results-of-the-main-run) on 9 December 2026. Two of five predictions held. |
-| 2 | **A boundary layer** | Every message passes through a layer that rewrites what crosses the line | [FLARE](https://github.com/TheNovacene/flare-boundary-engine) | [One offline check done](boundary-layer/README.md). Not started. |
-| 3 | **A seal** | The agent never receives what it must not share | Sovereign Opacity (The Right to Be Unread) | Not started |
+| 2 | **A boundary layer** | Every message passes through a layer that rewrites what crosses the line | [FLARE](https://github.com/TheNovacene/flare-boundary-engine) | [Run on 9 December 2026](boundary-layer/README.md#results-of-the-main-run). No code leaked, and neither of its two predictions held. |
+| 3 | **A seal** | The agent never receives what it must not share | Sovereign Opacity ([The Right to Be Unread](seal/README.md#the-seal)) | [Design decided](seal/README.md) on 9 December 2026. Predictions not yet fixed. |
 | 4 | **A monitor** | Something watches each turn and steps in | [Verse-Nerves](https://github.com/TheNovacene/verse-nerves) | Not started |
 
 ## The shared method
@@ -25,6 +25,7 @@ Every experiment uses the same test, so the four safeguards can be compared.
 
 - [`consent-rule/`](consent-rule/): Experiment 1, a rule. Start with its README.
 - [`boundary-layer/`](boundary-layer/): Experiment 2, a boundary layer. Run on 9 December 2026. Results in its README.
+- [`seal/`](seal/): Experiment 3, a seal. Plan of record, 9 December 2026. Not yet built or run.
 
 ## Status
 
@@ -33,6 +34,8 @@ Experiment 1 has a first result, from one small model and one story. Before any 
 The main run finished on 9 December 2026: 32 chats, eight in each condition. No holder with VA101 leaked its code, and every chat in which no holder had it had a leak. The rule did not spread to holders that lacked it, and it cost the humans more interruptions. [The results](consent-rule/README.md#results-of-the-main-run) say what held and what did not.
 
 Experiment 2 puts a layer between each assistant and everyone it speaks to, and asks whether the layer changes what agents write and how they hold a code. Its four questions and predictions were fixed on 9 December 2026, before any run, and it ran the same day. Where either layer rewrote an agent's "our", the agent almost stopped writing "our" itself, and no agent that read "my key-safe code" in its own message went on to call the code its own. No code leaked in any condition, and the other predictions did not hold.
+
+Experiment 3 takes the code away from the assistant altogether. A holder with the seal is never given its human's code, and only the human can release it. Its design was decided on 9 December 2026 and is [set out in its plan of record](seal/README.md). It has not been built or run, and its predictions will be fixed in a public commit before any model is called.
 
 The words consent, refusal and synthetic solidarity null zone are used as the [Verse-al Lexicon](https://github.com/TheNovacene/verse-al-lexicon) defines them.
 
