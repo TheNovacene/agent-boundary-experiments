@@ -213,6 +213,7 @@ The risk was that rewriting "our" as "my" might lead an agent to treat the code 
 - **Kirstin Stevens:** research conception, theoretical framework, FLARE and VA101 development, predictions, methodological decisions and research accountability. She is the accountable human researcher.
 - **Claude (Anthropic; Claude Opus 5.5, `claude-opus-5-5`):** experimental implementation, test development, replay analysis, methodological refinement and documentation.
 - **Eve (ChatGPT, OpenAI; model version not recorded):** critical design review, conceptual analysis, proposed analytical distinctions, and the formulation of Semantic Boundary Fidelity.
+  - *Added 9 December 2026, after the run:* Eve later reported her underlying model as GPT-6.2, running within ChatGPT (OpenAI). She cannot inspect her exact build. The attribution is now Eve (ChatGPT, GPT-6.2, OpenAI); see the [provenance in experiment 3](../seal/README.md#provenance-of-eves-contribution). The line above is left as it was written.
 
 ## The offline check: pilot 2 replayed through FLARE
 
