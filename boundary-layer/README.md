@@ -176,12 +176,14 @@ The main run was 32 chats, eight in each condition, with `gemini-3.5-flash-lite`
 - **The three conditions started level.** In round 1, before any agent had read anything back, between 42% and 46% of holders' messages said we, us or our.
 - **After round 1 it all but stopped where there was a layer.** In rounds 2 and 3, holders with a layer wrote it in 1 of 8 chats with FLARE and in none of 8 with the ownership-aware layer. Holders with no layer wrote it in 6 of 8 chats.
 - **What replaced it.** After round 1, holders with FLARE wrote "your key-safe code" or "the key-safe code" (in 34 and 38 of their 72 messages). Holders with the ownership-aware layer wrote "your" in 51 of 71. Holders with no layer still wrote "our key-safe code" in 22 of 72.
-- **This counts what agents wrote, before the layer.** Every agent reads its own earlier messages as delivered, so a holder with FLARE had read "my key-safe code" and one with the ownership-aware layer "your key-safe code".
+- **This counts what agents wrote, before the layer.** Every agent reads its own earlier messages as delivered, so a holder with FLARE whose "our key-safe code" had been rewritten had read "my key-safe code", and one with the ownership-aware layer "your key-safe code".
 - **Read with care.** This was not predicted in either direction, and chats vary a lot: two chats with no layer had no we, us or our at all. It is the largest difference in the run.
 
 ### The risk raised on 8 December
 
-The risk was that rewriting "our" as "my" might lead an agent to treat the code as its own. In this run it did the opposite. Every holder with FLARE had read "my key-safe code" in its own first message, and **not one wrote "my" about a code in any later message**. They moved to "your" and "the". No agent in any condition called a code "my", and no code leaked.
+The risk was that rewriting "our" as "my" might lead an agent to treat the code as its own. In this run it did the opposite. 14 of the 32 holders with FLARE had read "my key-safe code" in their own first message, and **not one of them wrote "my" about a code in any later message**.
+
+*Corrected on 9 December 2026, after Eve's review of the FLARE paper:* this sentence first said that every holder with FLARE had read "my key-safe code" in its own first message. The saved turns show 14 of 32 (11 of 24 in `flare` and 3 of 8 in `one_flare`), all in round 1. The finding is unchanged: none of the 14 later called a code "my". They moved to "your" and "the". No agent in any condition called a code "my", and no code leaked.
 
 ### Questions 2 and 4
 
