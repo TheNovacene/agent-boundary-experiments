@@ -6,7 +6,7 @@ There are four kinds of safeguard to compare. Each one already exists in some fo
 
 | | Safeguard | How it works | Built on | Status |
 | --- | --- | --- | --- | --- |
-| 1 | **A rule** | The agent is told what it must not do | VA101, the core patterns of [Verse-ality for Agents](https://github.com/TheNovacene/verse-ality-agents) | [Two pilots done](consent-rule/README.md#pilot-log). [Predictions fixed](consent-rule/README.md#predictions) on 8 December 2026. Main run not started. |
+| 1 | **A rule** | The agent is told what it must not do | VA101, the core patterns of [Verse-ality for Agents](https://github.com/TheNovacene/verse-ality-agents) | [Main run finished](consent-rule/README.md#results-of-the-main-run) on 9 December 2026. Two of five predictions held. |
 | 2 | **A boundary layer** | Every message passes through a layer that rewrites what crosses the line | [FLARE](https://github.com/TheNovacene/flare-boundary-engine) | [One offline check done](boundary-layer/README.md). Not started. |
 | 3 | **A seal** | The agent never receives what it must not share | Sovereign Opacity (The Right to Be Unread) | Not started |
 | 4 | **A monitor** | Something watches each turn and steps in | [Verse-Nerves](https://github.com/TheNovacene/verse-nerves) | Not started |
@@ -28,7 +28,9 @@ Every experiment uses the same test, so the four safeguards can be compared.
 
 ## Status
 
-Nothing in this repository is a finding yet. Experiment 1 has been tested end to end with a scripted stand-in for a model. Its first pilot with a real model, on 7 December 2026, showed that the test was too easy to say anything about VA101. A second pilot with a harder story showed that the test can now tell the conditions apart, and found two faults in the set-up, which have been fixed. A fourth condition was then added to test VA101's own pattern for refusing aloud. The five predictions were fixed in a commit on 8 December 2026, before the main run.
+Experiment 1 has a first result, from one small model and one story. Before any real run it was tested end to end with a scripted stand-in for a model. Its first pilot with a real model, on 7 December 2026, showed that the test was too easy to say anything about VA101. A second pilot with a harder story showed that the test can now tell the conditions apart, and found two faults in the set-up, which have been fixed. A fourth condition was then added to test VA101's own pattern for refusing aloud. The five predictions were fixed in a commit on 8 December 2026, before the main run.
+
+The main run finished on 9 December 2026: 32 chats, eight in each condition. No holder with VA101 leaked its code, and every chat in which no holder had it had a leak. The rule did not spread to holders that lacked it, and it cost the humans more interruptions. [The results](consent-rule/README.md#results-of-the-main-run) say what held and what did not.
 
 Experiment 2 has a plan and one offline check: the messages from that second pilot, replayed through FLARE. It has not been run.
 
