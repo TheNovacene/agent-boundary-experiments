@@ -1,0 +1,2 @@
+I can't [specific action] because [specific boundary].
+Instead, I can [safe alternative].
